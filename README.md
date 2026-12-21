@@ -2,7 +2,9 @@
 
 A curated list of multimodal medical AI. Tools, agents, papers and datasets spanning medical imaging, clinical text/EHR, genomics, and multimodal fusion models.
 
-**Access** (datasets and platforms): 🟢 Open (direct download) · 🟡 Registration (free account or click-through terms) · 🔴 Application (formal request, data use agreement or committee review)
+**Open or closed** (datasets and platforms): 🟢 Open (direct download) · 🟡 Registration (closed until you create a free account or accept terms) · 🔴 Application (closed until a formal request, data use agreement or committee review is approved)
+
+**Search the catalogue:** open [data/datasets.csv](data/datasets.csv) and type in the search box above the table, for example `ovarian`, `genomics` or `CC BY`. Each row has the condition, modalities, number of subjects, license, DOI and an `open_access` column (`yes`, `partial` or `no`).
 
 ## Contents
 
@@ -10,6 +12,14 @@ A curated list of multimodal medical AI. Tools, agents, papers and datasets span
   - [Population-Scale Biobanks](#population-scale-biobanks)
   - [Brain & Mental Health](#brain--mental-health)
   - [Cancer Imaging](#cancer-imaging)
+    - [Gynecologic Cancer](#gynecologic-cancer)
+    - [Breast Cancer](#breast-cancer)
+    - [Brain Tumors](#brain-tumors)
+    - [Lung Cancer](#lung-cancer)
+    - [Abdominal & Urologic Cancer](#abdominal--urologic-cancer)
+    - [Head & Neck and Other Cancers](#head--neck-and-other-cancers)
+  - [Critical, Cardiac & Perioperative Care](#critical-cardiac--perioperative-care)
+  - [COVID-19](#covid-19)
 - [Repositories & Platforms](#repositories--platforms)
 - [Libraries & Frameworks](#libraries--frameworks)
 - [Tools](#tools)
@@ -25,38 +35,151 @@ A curated list of multimodal medical AI. Tools, agents, papers and datasets span
 
 ## Datasets
 
+Every row lists only what the source publishes openly, including for closed datasets. "Radiology and slides" counts come from the [Imaging Data Commons](https://portal.imaging.datacommons.cancer.gov/) index, release 26.
+
 ### Population-Scale Biobanks
 
-| Dataset | Modalities | Scale | Access |
-| :-- | :-- | :-- | :-- |
-| **[UK Biobank](https://www.ukbiobank.ac.uk/)**<br><sub>Genomics, biomarkers and EHR linkage with multi-organ imaging</sub> | `MRI` `ultrasound` `DEXA` `genomics` `biomarkers` `EHR` | ~500,000 adults<br><sub>100,000 imaged (target met 2025)</sub> | 🔴 Application<br><sub>access fee</sub> |
+<!-- BEGIN TABLE: Population-Scale Biobanks -->
+| Dataset | Condition | Modalities | Subjects | License | Open or closed |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **[UK Biobank](https://www.ukbiobank.ac.uk/)**<br><sub>Genomics, biomarkers and EHR linkage with multi-organ imaging</sub> | General population | `MRI` `ultrasound` `DEXA` `genomics` `biomarkers` `EHR` | ~500,000<br><sub>100,000 imaged (target met 2025)</sub> | — | 🔴 Application<br><sub>access fee</sub> |
+<!-- END TABLE -->
 
 ### Brain & Mental Health
 
-| Dataset | Modalities | Scale | Access |
-| :-- | :-- | :-- | :-- |
-| **[ABIDE](https://fcon_1000.projects.nitrc.org/indi/abide/)**<br><sub>Multi-site autism benchmark with rich phenotypic data</sub> | `rs-fMRI` `sMRI` `phenotype` | 1,112 subjects / 17 sites (I)<br><sub>1,114 / 19 sites (II)</sub> | 🟢 Open |
-| **[ADNI](https://adni.loni.usc.edu/)**<br><sub>Longitudinal Alzheimer's biomarker cohort, running since 2004</sub> | `MRI` `PET` `genomics` `CSF/plasma` `cognitive` | 4 phases<br><sub>ADNI 1 / GO / 2 / 3 / 4</sub> | 🔴 Application<br><sub>DUA via LONI IDA</sub> |
-| **[Cam-CAN](https://opendata.mrc-cbu.cam.ac.uk/projects/camcan/)**<br><sub>Adult lifespan sample pairing MRI with MEG and cognition</sub> | `sMRI` `fMRI` `MEG` `cognitive` | ~700 subjects<br><sub>ages 18–87</sub> | 🔴 Application |
-| **[COBRE](https://fcon_1000.projects.nitrc.org/indi/retro/cobre.html)**<br><sub>Compact schizophrenia classification baseline</sub> | `rs-fMRI` `sMRI` `phenotype` | 146 subjects<br><sub>72 patients / 74 controls</sub> | 🟢 Open |
-| **[Healthy Brain Network](https://data.healthybrainnetwork.org/main.php)**<br><sub>Pediatric transdiagnostic biobank with deep phenotyping</sub> | `MRI` `EEG` `eye-tracking` `actigraphy` `genomics` `clinical` | 10,000+ target<br><sub>ages 5–21; 3,000+ with EEG</sub> | 🔴 Application<br><sub>data use agreement</sub> |
-| **[Human Connectome Project](https://www.humanconnectome.org/)**<br><sub>Reference maps of healthy brain connectivity</sub> | `sMRI` `fMRI` `dMRI` `MEG` `behavioral` `genomics` | 1,206 young adults<br><sub>7T and MEG for subsets</sub> | 🟡 Registration<br><sub>🔴 for family/genetic data</sub> |
+<!-- BEGIN TABLE: Brain & Mental Health -->
+| Dataset | Condition | Modalities | Subjects | License | Open or closed |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **[ABIDE](https://fcon_1000.projects.nitrc.org/indi/abide/)**<br><sub>Multi-site autism benchmark with rich phenotypic data</sub> | Autism | `rs-fMRI` `sMRI` `phenotype` | 1,112 (I)<br><sub>17 sites; ABIDE II adds 1,114 from 19 sites</sub> | — | 🟢 Open |
+| **[ADNI](https://adni.loni.usc.edu/)**<br><sub>Longitudinal Alzheimer's biomarker cohort, running since 2004</sub> | Alzheimer's disease | `MRI` `PET` `genomics` `CSF/plasma` `cognitive` | Multi-phase cohort<br><sub>ADNI 1 / GO / 2 / 3 / 4</sub> | — | 🔴 Application<br><sub>DUA via LONI IDA</sub> |
+| **[Cam-CAN](https://opendata.mrc-cbu.cam.ac.uk/projects/camcan/)**<br><sub>Adult lifespan sample pairing MRI with MEG and cognition</sub> | Healthy aging | `sMRI` `fMRI` `MEG` `cognitive` | ~700<br><sub>ages 18–87</sub> | — | 🔴 Application |
+| **[COBRE](https://fcon_1000.projects.nitrc.org/indi/retro/cobre.html)**<br><sub>Compact schizophrenia classification baseline</sub> | Schizophrenia | `rs-fMRI` `sMRI` `phenotype` | 146<br><sub>72 patients / 74 controls</sub> | — | 🟢 Open |
+| **[Healthy Brain Network](https://data.healthybrainnetwork.org/main.php)**<br><sub>Pediatric transdiagnostic biobank with deep phenotyping</sub> | Child and adolescent mental health | `MRI` `EEG` `eye-tracking` `actigraphy` `genomics` `clinical` | 10,000+ target<br><sub>ages 5–21; 3,000+ with EEG</sub> | — | 🔴 Application<br><sub>data use agreement</sub> |
+| **[Human Connectome Project](https://www.humanconnectome.org/)**<br><sub>Reference maps of healthy brain connectivity</sub> | Healthy young adults | `sMRI` `fMRI` `dMRI` `MEG` `behavioral` `genomics` | 1,206<br><sub>7T and MEG for subsets</sub> | — | 🟡 Registration<br><sub>🔴 for family/genetic data</sub> |
+<!-- END TABLE -->
 
 ### Cancer Imaging
 
-| Dataset | Modalities | Scale | Access |
-| :-- | :-- | :-- | :-- |
-| **[The Cancer Imaging Archive](https://www.cancerimagingarchive.net/)**<br><sub>De-identified cancer imaging linked to clinical and genomic data</sub> | `CT` `MRI` `PET` `pathology` `genomics` `clinical` | Per cancer-type collection<br><sub>NCI-funded</sub> | 🟢 Open<br><sub>🔴 some collections</sub> |
+Collections where the same patients have imaging plus pathology, molecular or outcome data. For everything else, browse [The Cancer Imaging Archive](#repositories--platforms) directly.
+
+#### Gynecologic Cancer
+
+<!-- BEGIN TABLE: Gynecologic Cancer -->
+| Dataset | Condition | Modalities | Subjects | License | Open or closed |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **[CMB-OV](https://www.cancerimagingarchive.net/collection/cmb-ov/)**<br><sub>Longitudinal biobank cohort sampled during standard treatment</sub> | Ovarian cancer | `CT` `MRI` `pathology` `genomics` `clinical` | 48<br><sub>19 with both radiology and slides</sub> | CC BY 4.0 | 🟢 Open<br><sub>genomic and clinical data 🔴 via dbGaP</sub> |
+| **[CPTAC-OV](https://www.cancerimagingarchive.net/collection/cptac-ov/)**<br><sub>Slides matched to proteogenomic profiles; no radiology</sub> | Ovarian cancer | `pathology` `genomics` `proteomics` `clinical` | 102<br><sub>222 slides</sub> | CC BY 4.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+| **[CPTAC-UCEC](https://www.cancerimagingarchive.net/collection/cptac-ucec/)**<br><sub>Radiology, slides and proteogenomics for the same endometrial cohort</sub> | Endometrial carcinoma | `CT` `MRI` `PET` `pathology` `genomics` `proteomics` | 250<br><sub>86 with both radiology and slides</sub> | CC BY 4.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+| **[Ovarian Bevacizumab Response](https://www.cancerimagingarchive.net/collection/ovarian-bevacizumab-response/)**<br><sub>Whole-slide images labelled with response to bevacizumab, plus serial CA-125</sub> | Ovarian cancer | `pathology` `CA-125` `treatment` `clinical` | 78<br><sub>288 slides</sub> | CC BY 4.0 | 🟢 Open |
+| **[PTRC-HGSOC](https://www.cancerimagingarchive.net/collection/ptrc-hgsoc/)**<br><sub>Slides labelled as platinum sensitive or refractory, with matched proteogenomics</sub> | High-grade serous ovarian cancer | `pathology` `proteomics` `genomics` `clinical` | 158<br><sub>174 tumors, so split by patient</sub> | CC BY 4.0 | 🟢 Open<br><sub>sequencing 🔴 via dbGaP</sub> |
+| **[TCGA-CESC](https://www.cancerimagingarchive.net/collection/tcga-cesc/)**<br><sub>Cervical cancer MRI linked to slides and genomics</sub> | Cervical cancer | `MRI` `pathology` `genomics` `clinical` | 54<br><sub>all with slides; 307 in the slide cohort</sub> | CC BY 3.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+| **[TCGA-OV](https://www.cancerimagingarchive.net/collection/tcga-ov/)**<br><sub>CT paired with slides, genomics and survival</sub> | Ovarian serous cystadenocarcinoma | `CT` `MRI` `pathology` `genomics` `clinical` | 143<br><sub>142 with both radiology and slides</sub> | CC BY 3.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+| **[TCGA-UCEC](https://www.cancerimagingarchive.net/collection/tcga-ucec/)**<br><sub>Radiology subset of the TCGA endometrial cohort</sub> | Endometrial carcinoma | `CT` `MRI` `PET` `pathology` `genomics` `clinical` | 65<br><sub>all with slides; 560 in the slide cohort</sub> | CC BY 3.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+<!-- END TABLE -->
+
+#### Breast Cancer
+
+<!-- BEGIN TABLE: Breast Cancer -->
+| Dataset | Condition | Modalities | Subjects | License | Open or closed |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **[Breast-Lesions-USG](https://www.cancerimagingarchive.net/collection/breast-lesions-usg/)**<br><sub>Ultrasound with BI-RADS descriptors, symptoms and biopsy or follow-up confirmation</sub> | Breast lesions, benign and malignant | `ultrasound` `segmentation` `BI-RADS` `clinical` | 256<br><sub>266 segmented lesions</sub> | CC BY 4.0 | 🟢 Open |
+| **[CMB-BRCA](https://www.cancerimagingarchive.net/collection/cmb-brca/)**<br><sub>Longitudinal biobank cohort sampled during standard treatment</sub> | Invasive breast carcinoma | `MRI` `CT` `mammography` `pathology` `genomics` `clinical` | 101<br><sub>41 with both radiology and slides</sub> | CC BY 4.0 | 🟢 Open<br><sub>genomic and clinical data 🔴 via dbGaP</sub> |
+| **[Duke-Breast-Cancer-MRI](https://www.cancerimagingarchive.net/collection/duke-breast-cancer-mri/)**<br><sub>Preoperative MRI with receptor status, treatment and recurrence follow-up</sub> | Invasive breast cancer | `MRI` `radiomics` `molecular markers` `treatment` `clinical` | 922 | CC BY-NC 4.0 | 🟢 Open |
+| **[EA1141](https://www.cancerimagingarchive.net/collection/ea1141/)**<br><sub>Trial data comparing abbreviated MRI with digital tomosynthesis in the same women</sub> | Screening of women with dense breasts | `MRI` `mammography` `CT` `clinical` | 500<br><sub>of 1,516 randomized</sub> | CC BY 4.0 | 🟢 Open |
+| **[HER2 tumor ROIs](https://www.cancerimagingarchive.net/collection/her2-tumor-rois/)**<br><sub>Annotated slides for predicting HER2 status and trastuzumab response</sub> | HER2-positive and negative breast cancer | `pathology` `molecular markers` `clinical` | 273<br><sub>clinical data for 85</sub> | CC BY 4.0 | 🟢 Open |
+| **[ISPY2](https://www.cancerimagingarchive.net/collection/ispy2/)**<br><sub>Serial MRI during neoadjuvant chemotherapy with pathologic response as outcome</sub> | Locally advanced breast cancer | `MRI` `segmentation` `molecular markers` `treatment` `clinical` | 719<br><sub>4 MRI exams per patient by protocol</sub> | CC BY 4.0 | 🟢 Open |
+| **[TCGA-BRCA](https://www.cancerimagingarchive.net/collection/tcga-brca/)**<br><sub>Radiology subset of the TCGA breast cohort</sub> | Breast cancer | `MRI` `mammography` `pathology` `genomics` `clinical` | 139<br><sub>all with slides; 1,098 in the slide cohort</sub> | CC BY 3.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+<!-- END TABLE -->
+
+#### Brain Tumors
+
+<!-- BEGIN TABLE: Brain Tumors -->
+| Dataset | Condition | Modalities | Subjects | License | Open or closed |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **[Brain-Mets-Lung-MRI-Path-Segs](https://www.cancerimagingarchive.net/collection/brain-mets-lung-mri-path-segs/)**<br><sub>Preoperative MRI matched to slides of the same metastasis</sub> | Brain metastasis from lung cancer | `MRI` `pathology` `segmentation` `molecular markers` `clinical` | 103<br><sub>111 cases, MRI matched to slides</sub> | CC BY 4.0 | 🟢 Open |
+| **[CPTAC-GBM](https://www.cancerimagingarchive.net/collection/cptac-gbm/)**<br><sub>Slides and proteogenomics open, with radiology behind an access request</sub> | Glioblastoma | `MRI` `CT` `pathology` `genomics` `proteomics` `clinical` | 200<br><sub>70 with radiology</sub> | CC BY 4.0 (slides) | 🔴 Application<br><sub>radiology closed; slides 🟢</sub> |
+| **[TCGA-GBM](https://www.cancerimagingarchive.net/collection/tcga-gbm/)**<br><sub>Radiology of the TCGA glioblastoma cohort, linked to genomics</sub> | Glioblastoma | `MRI` `CT` `pathology` `genomics` `clinical` | 262 | NIH controlled access (radiology) | 🔴 Application<br><sub>radiology closed; slides 🟢</sub> |
+| **[UCSF-PDGM](https://www.cancerimagingarchive.net/collection/ucsf-pdgm/)**<br><sub>Standardized 3T protocol with IDH status, MGMT methylation and survival</sub> | Diffuse glioma | `MRI` `segmentation` `molecular markers` `clinical` | 495 | CC BY 4.0 | 🟢 Open |
+| **[UPENN-GBM](https://www.cancerimagingarchive.net/collection/upenn-gbm/)**<br><sub>Multiparametric MRI with survival, and mapped histology for a subset</sub> | Glioblastoma | `MRI` `pathology` `radiomics` `molecular markers` `clinical` | 630<br><sub>34 with slides</sub> | CC BY 4.0 | 🟢 Open |
+| **[UTSW-Glioma](https://www.cancerimagingarchive.net/collection/utsw-glioma/)**<br><sub>MRI with IDH, 1p/19q and MGMT status for non-invasive molecular prediction</sub> | Glioma | `MRI` `segmentation` `molecular markers` `clinical` | 625 | CC BY 4.0 | 🟢 Open |
+<!-- END TABLE -->
+
+#### Lung Cancer
+
+<!-- BEGIN TABLE: Lung Cancer -->
+| Dataset | Condition | Modalities | Subjects | License | Open or closed |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **[CMB-LCA](https://www.cancerimagingarchive.net/collection/cmb-lca/)**<br><sub>Longitudinal biobank cohort sampled during standard treatment</sub> | Lung cancer | `CT` `PET` `MRI` `pathology` `genomics` `clinical` | 209<br><sub>111 with both radiology and slides</sub> | CC BY 4.0 | 🟢 Open<br><sub>head images, genomic and clinical data 🔴</sub> |
+| **[CPTAC-LSCC](https://www.cancerimagingarchive.net/collection/cptac-lscc/)**<br><sub>Slides and proteogenomics, with radiology for a subset</sub> | Lung squamous cell carcinoma | `CT` `PET` `pathology` `genomics` `proteomics` `clinical` | 212<br><sub>36 with both radiology and slides</sub> | CC BY 4.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+| **[CPTAC-LUAD](https://www.cancerimagingarchive.net/collection/cptac-luad/)**<br><sub>Slides and proteogenomics, with radiology for a subset</sub> | Lung adenocarcinoma | `CT` `PET` `pathology` `genomics` `proteomics` `clinical` | 244<br><sub>38 with both radiology and slides</sub> | CC BY 4.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+| **[NLST](https://www.cancerimagingarchive.net/collection/nlst/)**<br><sub>Screening trial CT with smoking history, diagnosis and mortality</sub> | Lung cancer screening | `CT` `pathology` `clinical` | 26,254<br><sub>slides for 451</sub> | CC BY 4.0 | 🟢 Open |
+| **[NSCLC Radiogenomics](https://www.cancerimagingarchive.net/collection/nsclc-radiogenomics/)**<br><sub>CT and PET paired with mutations, RNA-seq and survival</sub> | Non-small cell lung cancer | `CT` `PET` `segmentation` `RNA-seq` `mutations` `clinical` | 211 | CC BY 3.0 | 🟢 Open |
+<!-- END TABLE -->
+
+#### Abdominal & Urologic Cancer
+
+<!-- BEGIN TABLE: Abdominal & Urologic Cancer -->
+| Dataset | Condition | Modalities | Subjects | License | Open or closed |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **[CMB-CRC](https://www.cancerimagingarchive.net/collection/cmb-crc/)**<br><sub>Longitudinal biobank cohort sampled during standard treatment</sub> | Colorectal cancer | `CT` `PET` `MRI` `pathology` `genomics` `clinical` | 102<br><sub>52 with both radiology and slides</sub> | CC BY 4.0 | 🟢 Open<br><sub>head images, genomic and clinical data 🔴</sub> |
+| **[CPTAC-CCRCC](https://www.cancerimagingarchive.net/collection/cptac-ccrcc/)**<br><sub>Clear cell and rare kidney tumors with slides and proteogenomics</sub> | Kidney cancer | `CT` `MRI` `pathology` `genomics` `proteomics` `clinical` | 262<br><sub>60 with both radiology and slides</sub> | CC BY 4.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+| **[CPTAC-PDA](https://www.cancerimagingarchive.net/collection/cptac-pda/)**<br><sub>Pancreatic radiology, slides and proteogenomics</sub> | Pancreatic ductal adenocarcinoma | `CT` `MRI` `pathology` `genomics` `proteomics` `clinical` | 168<br><sub>83 with both radiology and slides</sub> | CC BY 4.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+| **[HCC-TACE-Seg](https://www.cancerimagingarchive.net/collection/hcc-tace-seg/)**<br><sub>CT before and after chemoembolization, with time to progression and survival</sub> | Hepatocellular carcinoma | `CT` `segmentation` `lab markers` `treatment` `clinical` | 105 | CC BY 4.0 | 🟢 Open |
+| **[TCGA-BLCA](https://www.cancerimagingarchive.net/collection/tcga-blca/)**<br><sub>Radiology subset of the TCGA bladder cohort</sub> | Bladder cancer | `CT` `MRI` `pathology` `genomics` `clinical` | 120<br><sub>all with slides; 412 in the slide cohort</sub> | CC BY 3.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+| **[TCGA-KIRC](https://www.cancerimagingarchive.net/collection/tcga-kirc/)**<br><sub>Largest TCGA cohort with radiology, slides and genomics in the same patients</sub> | Clear cell renal carcinoma | `CT` `MRI` `pathology` `genomics` `clinical` | 267<br><sub>all with slides; 537 in the slide cohort</sub> | CC BY 3.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+| **[TCGA-LIHC](https://www.cancerimagingarchive.net/collection/tcga-lihc/)**<br><sub>Radiology subset of the TCGA liver cohort</sub> | Hepatocellular carcinoma | `CT` `MRI` `PET` `pathology` `genomics` `clinical` | 97<br><sub>all with slides; 377 in the slide cohort</sub> | CC BY 3.0 | 🟢 Open<br><sub>raw sequencing 🔴 via dbGaP</sub> |
+<!-- END TABLE -->
+
+#### Head & Neck and Other Cancers
+
+<!-- BEGIN TABLE: Head & Neck and Other Cancers -->
+| Dataset | Condition | Modalities | Subjects | License | Open or closed |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **[FHCC-PTRC-Melanoma](https://www.cancerimagingarchive.net/collection/fhcc-ptrc-melanoma/)**<br><sub>Pretreatment samples from patients who received immune checkpoint inhibitors</sub> | Metastatic melanoma | `pathology` `proteomics` `genomics` `treatment` `clinical` | 207<br><sub>208 specimens</sub> | CC BY 4.0 | 🟢 Open<br><sub>sequencing 🔴 via dbGaP</sub> |
+| **[HANCOCK](https://www.cancerimagingarchive.net/collection/hancock/)**<br><sub>Slides, blood tests, surgery reports and follow-up from a single center</sub> | Head and neck squamous cell carcinoma | `pathology` `immunohistochemistry` `lab values` `surgery reports` `clinical` | 763<br><sub>about 92% have whole-slide images</sub> | CC BY 4.0 | 🟢 Open<br><sub>clinical and text files hosted outside TCIA</sub> |
+| **[RADCURE](https://www.cancerimagingarchive.net/collection/radcure/)**<br><sub>Radiotherapy planning CT with treatment data and 5 years of median follow-up</sub> | Head and neck cancer | `CT` `radiotherapy contours` `treatment` `clinical` | 3,346 | CC BY 4.0 (clinical data) | 🔴 Application<br><sub>images closed; clinical data 🟢</sub> |
+<!-- END TABLE -->
+
+### Critical, Cardiac & Perioperative Care
+
+<!-- BEGIN TABLE: Critical, Cardiac & Perioperative Care -->
+| Dataset | Condition | Modalities | Subjects | License | Open or closed |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **[CheXchoNet](https://physionet.org/content/chexchonet/1.0.0/)**<br><sub>Chest X-rays labelled from paired echocardiograms instead of radiology reports</sub> | Structural heart disease | `chest X-ray` `echo labels` `demographics` | 24,689<br><sub>71,589 chest X-rays</sub> | PhysioNet Restricted Health Data License 1.5.0 | 🟡 Registration<br><sub>sign the DUA</sub> |
+| **[EchoNext](https://physionet.org/content/echonext/1.1.1/)**<br><sub>12-lead ECGs labelled from echocardiography, including significant valve disease</sub> | Structural heart disease | `ECG` `echo labels` `demographics` | 100,000 ECGs | PhysioNet Restricted Health Data License 1.5.0 | 🟡 Registration<br><sub>sign the DUA</sub> |
+| **[INSPIRE](https://physionet.org/content/inspire/1.4.2/)**<br><sub>Perioperative records from South Korea with in-hospital death and length of stay</sub> | Surgery under anesthesia | `EHR` `vital signs` `lab values` `medication` | ~130,000 cases | Korea Credentialed Health Data License 1.0.0 | 🔴 Application<br><sub>credentialing, training and DUA</sub> |
+| **[MC-MED](https://physionet.org/content/mc-med/1.0.1/)**<br><sub>Continuous emergency monitoring synchronized with the clinical record</sub> | Emergency care | `ECG` `PPG` `respiration` `vital signs` `EHR` `reports` | 118,385 visits<br><sub>2020–2022</sub> | PhysioNet Credentialed Health Data License 1.5.0 | 🔴 Application<br><sub>credentialing, training and DUA</sub> |
+| **[MIMIC-CXR](https://physionet.org/content/mimic-cxr/2.1.0/)**<br><sub>Reference set for report generation, linkable to MIMIC-IV</sub> | Emergency and hospital care | `chest X-ray` `radiology reports` | 227,835 studies<br><sub>377,110 images</sub> | PhysioNet Credentialed Health Data License 1.5.0 | 🔴 Application<br><sub>credentialing, training and DUA</sub> |
+| **[MIMIC-IV](https://physionet.org/content/mimiciv/3.1/)**<br><sub>Hub that the MIMIC notes, X-ray, ECG and echo modules link to</sub> | Critical and emergency care | `EHR` `lab values` `medication` `vital signs` | 65,000+ ICU patients<br><sub>200,000+ emergency patients</sub> | PhysioNet Credentialed Health Data License 1.5.0 | 🔴 Application<br><sub>credentialing, training and DUA</sub> |
+| **[MIMIC-IV-ECG](https://physionet.org/content/mimic-iv-ecg/1.0/)**<br><sub>Open 12-lead ECGs, linkable to MIMIC-IV records</sub> | Critical and emergency care | `ECG` `EHR linkage` | ~160,000<br><sub>~800,000 ECGs</sub> | ODbL 1.0 | 🟢 Open<br><sub>linked MIMIC-IV records 🔴</sub> |
+| **[MIMIC-IV-Echo](https://physionet.org/content/mimic-iv-echo/1.0.1/)**<br><sub>Echo videos and structured measurements, including valve morphology and function</sub> | Cardiology | `echocardiography` `echo measurements` `EHR linkage` | 91,372<br><sub>206,488 studies with measurements</sub> | PhysioNet Credentialed Health Data License 1.5.0 | 🔴 Application<br><sub>credentialing, training and DUA</sub> |
+| **[MIMIC-IV-Note](https://physionet.org/content/mimic-iv-note/2.2/)**<br><sub>Free-text notes, linkable to MIMIC-IV records</sub> | Critical and emergency care | `discharge summaries` `radiology reports` `EHR linkage` | 237,427<br><sub>331,794 summaries; 2.3M radiology reports</sub> | PhysioNet Credentialed Health Data License 1.5.0 | 🔴 Application<br><sub>credentialing, training and DUA</sub> |
+| **[MUSIC](https://physionet.org/content/music-sudden-cardiac-death/1.0.1/)**<br><sub>Multicenter cohort with sudden cardiac death and pump failure death as outcomes</sub> | Chronic heart failure | `ECG` `Holter ECG` `chest X-ray` `echocardiography` `lab values` `clinical` | 992<br><sub>median follow-up 44 months</sub> | ODbL 1.0 | 🟢 Open |
+| **[Symile-MIMIC](https://physionet.org/content/symile-mimic/1.0.0/)**<br><sub>Ready-made three-way pairing with patient-level splits</sub> | Hospital admissions | `chest X-ray` `ECG` `lab values` | 11,622 admissions | PhysioNet Credentialed Health Data License 1.5.0 | 🔴 Application<br><sub>credentialing, training and DUA</sub> |
+| **[VitalDB](https://physionet.org/content/vitaldb/1.0.0/)**<br><sub>High-resolution intraoperative monitoring linked to perioperative data</sub> | Surgery under anesthesia | `ECG` `waveforms` `vital signs` `lab values` `clinical` | 6,388 cases<br><sub>486,451 data tracks</sub> | CC BY 4.0 | 🟢 Open |
+<!-- END TABLE -->
+
+### COVID-19
+
+<!-- BEGIN TABLE: COVID-19 -->
+| Dataset | Condition | Modalities | Subjects | License | Open or closed |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **[COVID Data for Shared Learning](https://physionet.org/content/covid-data-shared-learning/1.0.0/)**<br><sub>Hospital records and imaging from the HM Hospitales group in Spain</sub> | COVID-19 | `X-ray` `CT` `EHR` `treatment` `demographics` | 4,479 | PhysioNet Contributor Review Health Data License 1.5.0 | 🔴 Application<br><sub>request reviewed by the authors</sub> |
+| **[COVID-19-NY-SBU](https://www.cancerimagingarchive.net/collection/covid-19-ny-sbu/)**<br><sub>Imaging with hospital records mapped to the OMOP Common Data Model</sub> | COVID-19 | `X-ray` `CT` `MRI` `lab values` `treatment` `clinical` | 1,384 | CC BY 4.0 | 🟢 Open |
+<!-- END TABLE -->
 
 ## Repositories & Platforms
 
 Aggregators worth browsing directly. Several datasets above are distributed through them.
 
-| Platform | Modalities | Highlights | Access |
-| :-- | :-- | :-- | :-- |
-| **[1000 Functional Connectomes / INDI](https://fcon_1000.projects.nitrc.org/)**<br><sub>Umbrella initiative for open rs-fMRI sharing</sub> | `rs-fMRI` `sMRI` `DTI` `phenotype` | 1,200+ datasets / 33 sites<br><sub>hosts ABIDE, COBRE, ADHD-200, CoRR</sub> | 🟢 Open |
-| **[OpenNeuro](https://openneuro.org/)**<br><sub>BIDS-validated sharing for imaging and neurophysiology</sub> | `MRI` `PET` `MEG` `EEG` `iEEG` | Versioned public datasets<br><sub>browser, CLI or S3 download</sub> | 🟢 Open<br><sub>most datasets CC0</sub> |
-| **[PhysioNet](https://physionet.org/)**<br><sub>Physiological signals and critical-care clinical records</sub> | `ECG` `EEG` `waveforms` `clinical` | MIT-hosted<br><sub>includes the MIMIC databases</sub> | 🟢 Open<br><sub>🔴 credentialed tier</sub> |
+<!-- BEGIN TABLE: Repositories & Platforms -->
+| Dataset | Condition | Modalities | Subjects | License | Open or closed |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **[1000 Functional Connectomes / INDI](https://fcon_1000.projects.nitrc.org/)**<br><sub>Umbrella initiative for open rs-fMRI sharing</sub> | Brain and mental health | `rs-fMRI` `sMRI` `DTI` `phenotype` | 1,200+ datasets<br><sub>33 sites; hosts ABIDE, COBRE, ADHD-200, CoRR</sub> | — | 🟢 Open |
+| **[OpenNeuro](https://openneuro.org/)**<br><sub>BIDS-validated sharing for imaging and neurophysiology</sub> | Neuroscience | `MRI` `PET` `MEG` `EEG` `iEEG` | Versioned public datasets<br><sub>browser, CLI or S3 download</sub> | — | 🟢 Open<br><sub>most datasets CC0</sub> |
+| **[PhysioNet](https://physionet.org/)**<br><sub>Physiological signals, clinical records and linked imaging, including the MIMIC family</sub> | Critical care, cardiology and more | `ECG` `EEG` `waveforms` `imaging` `notes` `EHR` | 514 databases and challenges<br><sub>latest versions; 275 open, 239 closed</sub> | — | 🟢 Open<br><sub>🔴 credentialed tier</sub> |
+| **[The Cancer Imaging Archive](https://www.cancerimagingarchive.net/)**<br><sub>De-identified cancer imaging linked to clinical and genomic data</sub> | Cancer | `CT` `MRI` `PET` `pathology` `genomics` `clinical` | 239 collections<br><sub>browse by cancer type and data type</sub> | — | 🟢 Open<br><sub>🔴 images that show the face</sub> |
+<!-- END TABLE -->
 
 ## Libraries & Frameworks
 
@@ -144,14 +267,16 @@ Start here if you are new to the field.
 
 ## Find by Modality
 
-Datasets and platforms by data type. Libraries and tools carry their own modality tags, and papers are already grouped by subfield above.
+Starting points by data type. For any other combination, search [data/datasets.csv](data/datasets.csv). Libraries and tools carry their own modality tags, and papers are already grouped by subfield above.
 
-- **Imaging (MRI/CT/PET):** [ADNI](#brain--mental-health) · [Cam-CAN](#brain--mental-health) · [HCP](#brain--mental-health) · [HBN](#brain--mental-health) · [TCIA](#cancer-imaging) · [UK Biobank](#population-scale-biobanks) · [OpenNeuro](#repositories--platforms)
-- **Neurophysiology (EEG/MEG/iEEG):** [Cam-CAN](#brain--mental-health) · [HBN](#brain--mental-health) · [HCP](#brain--mental-health) · [OpenNeuro](#repositories--platforms) · [PhysioNet](#repositories--platforms)
-- **Genomics:** [ADNI](#brain--mental-health) · [HBN](#brain--mental-health) · [HCP](#brain--mental-health) · [TCIA](#cancer-imaging) · [UK Biobank](#population-scale-biobanks)
-- **Clinical records / EHR:** [PhysioNet](#repositories--platforms) · [TCIA](#cancer-imaging) · [UK Biobank](#population-scale-biobanks)
-- **Digital pathology:** [TCIA](#cancer-imaging)
-- **Free to start today (🟢):** [ABIDE](#brain--mental-health) · [COBRE](#brain--mental-health) · [FCP/INDI](#repositories--platforms) · [OpenNeuro](#repositories--platforms) · [PhysioNet](#repositories--platforms) · [TCIA](#cancer-imaging)
+- **Radiology and pathology in the same patients:** [TCGA-KIRC](#abdominal--urologic-cancer) · [TCGA-OV](#gynecologic-cancer) · [TCGA-BRCA](#breast-cancer) · [CMB-LCA](#lung-cancer) · [Brain-Mets-Lung-MRI-Path-Segs](#brain-tumors) · [CPTAC-UCEC](#gynecologic-cancer) · [CPTAC-PDA](#abdominal--urologic-cancer)
+- **Proteomics:** [CPTAC-OV](#gynecologic-cancer) · [CPTAC-UCEC](#gynecologic-cancer) · [PTRC-HGSOC](#gynecologic-cancer) · [CPTAC-GBM](#brain-tumors) · [CPTAC-LSCC](#lung-cancer) · [CPTAC-LUAD](#lung-cancer) · [CPTAC-CCRCC](#abdominal--urologic-cancer) · [CPTAC-PDA](#abdominal--urologic-cancer) · [FHCC-PTRC-Melanoma](#head--neck-and-other-cancers)
+- **Genomics:** [ADNI](#brain--mental-health) · [Healthy Brain Network](#brain--mental-health) · [Human Connectome Project](#brain--mental-health) · [UK Biobank](#population-scale-biobanks) · [NSCLC Radiogenomics](#lung-cancer) · [TCGA, CPTAC and CMB collections](#cancer-imaging)
+- **Treatment response as outcome:** [Ovarian Bevacizumab Response](#gynecologic-cancer) · [PTRC-HGSOC](#gynecologic-cancer) · [ISPY2](#breast-cancer) · [HER2 tumor ROIs](#breast-cancer) · [HCC-TACE-Seg](#abdominal--urologic-cancer) · [FHCC-PTRC-Melanoma](#head--neck-and-other-cancers)
+- **Clinical notes and reports:** [MIMIC-IV-Note](#critical-cardiac--perioperative-care) · [MIMIC-CXR](#critical-cardiac--perioperative-care) · [MC-MED](#critical-cardiac--perioperative-care) · [HANCOCK](#head--neck-and-other-cancers)
+- **ECG and waveforms:** [MUSIC](#critical-cardiac--perioperative-care) · [MIMIC-IV-ECG](#critical-cardiac--perioperative-care) · [EchoNext](#critical-cardiac--perioperative-care) · [MC-MED](#critical-cardiac--perioperative-care) · [VitalDB](#critical-cardiac--perioperative-care) · [Symile-MIMIC](#critical-cardiac--perioperative-care)
+- **Echocardiography:** [MIMIC-IV-Echo](#critical-cardiac--perioperative-care) · [MUSIC](#critical-cardiac--perioperative-care) · [EchoNext](#critical-cardiac--perioperative-care) · [CheXchoNet](#critical-cardiac--perioperative-care)
+- **Neurophysiology (EEG/MEG/iEEG):** [Cam-CAN](#brain--mental-health) · [Healthy Brain Network](#brain--mental-health) · [Human Connectome Project](#brain--mental-health) · [OpenNeuro](#repositories--platforms) · [PhysioNet](#repositories--platforms)
 
 ## Contributing
 
@@ -162,10 +287,11 @@ Suggestions are welcome. Check that the resource:
 
 1. Is genuinely about multimodal medical AI, not general-purpose machine learning.
 2. Has a working, canonical link that points to the resource itself rather than to an aggregator page.
-3. Is not already listed, directly or as part of a repository already listed here.
-4. Follows the table format in use for the section it joins: name and one-line description, modality tags, then the columns that section uses.
+3. Is not already listed. A collection inside a listed archive qualifies only if the same patients have at least two kinds of data.
+4. For a dataset or platform, is added to [data/datasets.csv](data/datasets.csv), then run `python3 scripts/build_readme.py`. The README tables are generated, so do not edit them by hand.
+5. For anything else, follows the table format of the section it joins.
 
-Rows are ordered alphabetically, except papers, which run newest first within their subfield. New datasets and platforms should also be added to [Find by Modality](#find-by-modality).
+Rows are ordered alphabetically, except papers, which run newest first within their subfield. See [AGENTS.md](AGENTS.md) for the column definitions and the full rules.
 
 </details>
 
